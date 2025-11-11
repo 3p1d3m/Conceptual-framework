@@ -1,0 +1,101 @@
+```{mermaid}
+
+flowchart TD
+    %% --- Title ---
+    title[Conceptual Framework: Patient Safety in Humanitarian Settings]
+
+    %% Overarching Framework
+    subgraph SG1 [Overarching Lens: Socio-Ecological Framework]
+        direction LR
+        L1[Global/Policy Level<br/>Donor requirements<br/>SPHERE standards<br/>Cluster coordination]
+        L2[Contextual/Community Level<br/>Host community relations<br/>Cultural norms<br/>Security situation]
+        L3[Organizational Level<br/>NGO policies<br/>Leadership<br/>Resource allocation]
+        L4[Interpersonal Level<br/>Team communication<br/>Supervision<br/>Patient-provider dynamics]
+        L5[Individual Level<br/>Staff competence<br/>Fatigue levels<br/>Patient comorbidities]
+        
+        L1 --> L2 --> L3 --> L4 --> L5
+    end
+
+    %% Input Section - Contextual Factors
+    subgraph SG2 [Input: Contextual Factors]
+        direction LR
+        C1[Extreme Resource Scarcity<br/>Medical supply shortages<br/>Inadequate equipment<br/>Unreliable power/water]
+        C2[Workforce Challenges<br/>High staff turnover<br/>Skill mix variations<br/>Volunteer dependence]
+        C3[High-Pressure Environment<br/>Mass casualty influx<br/>Triage dilemmas<br/>Time constraints]
+        C4[Security Constraints<br/>Movement restrictions<br/>Direct threats<br/>Access limitations]
+        C5[Cultural Complexity<br/>Language barriers<br/>Health beliefs<br/>Trust deficits]
+        
+        C1 --- C2 --- C3 --- C4 --- C5
+    end
+
+    %% Swiss Cheese Model Section
+    subgraph SG3 [Core Mechanism: Swiss Cheese Model of System Failure]
+        direction LR
+        S1[Organizational Influences<br/>Competing priorities<br/>Lack of safety policy<br/>Insufficient funding]
+        S2[Unsafe Supervision<br/>Inadequate training<br/>Poor staffing ratios<br/>Limited mentorship]
+        S3[Preconditions for Unsafe Acts<br/>Staff fatigue & stress<br/>Communication gaps<br/>Team conflicts]
+        S4[Unsafe Acts<br/>Slips & lapses<br/>Knowledge mistakes<br/>Necessary violations]
+        
+        S1 -- Holes align --> S2 -- Holes align --> S3 -- Holes align --> S4
+    end
+
+    %% Core Phenomenon
+    PSI[Core Phenomenon<br/>Patient Safety Incident<br/>Errors near-misses & adverse events]
+
+    %% Foundation for Response
+    JC[Foundation Principle<br/>Just Culture<br/>Balancing trust & accountability<br/>Psychological safety]
+
+    %% Incident Management Cycle
+    subgraph SG4 [Mediating Process: Incident Management Cycle]
+        direction LR
+        M1[1. Reporting & Detection<br/>Confidential systems<br/>Non-punitive approach<br/>Multiple reporting channels]
+        M2[2. Analysis & Investigation<br/>Root cause analysis<br/>Systems approach<br/>Stakeholder involvement]
+        M3[3. Response & Mitigation<br/>Patient/family support<br/>Second victim support<br/>Immediate safety actions]
+        M4[4. Learning & Improvement<br/>Protocol revisions<br/>Staff training<br/>System reinforcement]
+        
+        M1 --> M2 --> M3 --> M4 -.-> M1
+    end
+
+    %% Outcomes Section
+    subgraph SG5 [Outputs: Multi-level Outcomes]
+        direction LR
+        O1[Patient Outcomes<br/>Severity of harm<br/>Trust in healthcare<br/>Clinical results]
+        O2[Staff Outcomes<br/>Moral distress<br/>Burnout rates<br/>Retention figures]
+        O3[Organizational Outcomes<br/>Quality metrics<br/>Accountability<br/>Reputational impact]
+        O4[Systemic Outcomes<br/>Strengthened defenses<br/>Improved protocols<br/>Safety culture]
+        
+        O1 --- O2 --- O3 --- O4
+    end
+
+    %% Main Flow Connections
+    SG1 --> SG2
+    SG2 --> SG3
+    SG3 --> PSI
+    PSI --> JC
+    JC --> SG4
+    SG4 --> SG5
+
+    %% Feedback Loop for Continuous Learning
+    SG5 -.-> SG1
+
+    %% Styling
+    classDef context fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef factors fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef mechanism fill:#ffebee,stroke:#b71c1c,stroke-width:2px
+    classDef phenomenon fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    classDef foundation fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    classDef process fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    classDef outcomes fill:#fff8e1,stroke:#ff6f00,stroke-width:2px
+    
+    class SG1 context
+    class SG2 factors
+    class SG3 mechanism
+    class PSI phenomenon
+    class JC foundation
+    class SG4 process
+    class SG5 outcomes
+
+    %% Link Style Definitions
+    linkStyle default stroke:#666,stroke-width:2px,fill:none;
+    linkStyle 15 stroke-dasharray: 5 5; /* Dashed line for feedback loops */
+```
